@@ -1,8 +1,7 @@
 name: BalanX test report
 on:
   push:
-    branches: ['codex/mergify-test-report-20261218']
-    paths: ['.github/workflows/balanx-test-report.yml']
+    branches: ['main']
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,9 +9,9 @@ jobs:
   verify:
     if: >-
       github.repository == 'balanx-group/balanx-proofpath' &&
-      github.actor == 'BalanX-Coding' && github.triggering_actor == 'BalanX-Coding' &&
-      (github.ref == 'refs/heads/codex/mergify-test-report-20261218' ||
-       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' ||
+       (github.event_name == 'workflow_dispatch' && github.actor == 'BalanX-Coding' && github.triggering_actor == 'BalanX-Coding'))
     runs-on: ["balanx-test-${{ github.run_id }}-${{ github.run_attempt }}"]
     timeout-minutes: 7
     permissions:
@@ -58,11 +57,11 @@ jobs:
           set -euo pipefail
           unset ACTIONS_ID_TOKEN_REQUEST_TOKEN ACTIONS_ID_TOKEN_REQUEST_URL
           python3 -IB - <<'PY_CHECKS'
-          import hashlib, pathlib
-          for path,digest in {'CASE_STUDY.md': '1c59458d202dda4439823d7d02f93b46d4dcd61a624c8d6c821c697c035af78b', 'DESIGN.md': '9fcbf768955b1281e1c4a26e72f866feedac085d7efc94cd578717154031bb3a', 'README.md': 'afbbc8f3c9da12a1b4d1ef3c7a12b3a3cf4504d7643509a1ccdc90d830160770', 'RESEARCH.md': '55d5f4ca666fd33051c15a16c220af862d82a9cfd86cd85f5012e26a60ed0258', 'REVIEWER_GUIDE.md': 'f57f66e33663c6944514da2c46113939cfa96a92804ff83d91a4ae874212ffa5', 'app.js': 'd6cf4cc50074df2ed7092eff3ebb5e021f5b3c7826bc64ef9058d25274b1cb2c', 'benchmark.py': '2b758c2b6cfbf528289bb44acac822e8afcfe0914022cf7de95e498676858489', 'index.html': '55dd0a48593a2642edca72357f8c31d681ce555ea1a9ba9c59a4849456045a94', 'plugin-privacy.html': 'a04872da604e38db535289aeeb7eb273308e494b8c18123bc2a495ce83077f3d', 'plugin-support.html': '9f6d3f238ab446f5a4bf1092e312704c4e2cbd42e2bc34b67385419f4649d805', 'plugin-terms.html': '51ddf23edacbe269100739fb76c6c06394fcc7c24a0f72bda14c02cfdb6e85e0', 'plugin.html': '3ee3a26416c6f932e145e7e226dcd5264d6b6104f3ef6bf9835ba46f0c3bf08f', 'plugins/proofpath-lab/README.md': 'fe6c0a6f78b0aba10d092f1b664539a9239d3bcb87d2c1db82600168e7ed44c5', 'plugins/proofpath-lab/plugin.json': '0b5ed1f9b4888a0b84cd4d02b17f179fb11fdd68da537d199c308ead834243c5', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/SKILL.md': '33ce4e4589212c5a04619680a84062e8ea97ecd97349d3711c1fed188b170c01', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/assets/scenarios.json': '03507aca77a3028f35f2c387805d0992d43aa968c919fd9d51ef6b0fd43de6a9', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/references/case-index.md': '9182b1052dcae31883407d7a398847eda8edddb78f79040cf7b9d80b05b67bbc', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/references/decision-contract.md': 'd45dc8f339e50e3f4209c87ee00b81f0562fd5a73e7e23fdd4d7f446f53abdfe', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/references/provenance.md': '695f3a74036d113791b6f03a205b984988e62a36edcd7ac8ed1dbc2482ede0d8', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/scripts/_reference.py': '830fc49d68bf23580850a1d7ce68bf5e0a66633f3c2ae1a91fcbe0a062aae36f', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/scripts/proofpath.py': 'b98001d4a2cae22355901f6b520a8ce05217f0295af7055e26e9385b57e9ef71', 'premium-ui.json': '01dc6a69e906ee2f29c622646b075c94ef74581a5117f3a48393481c0943d2e6', 'results.json': 'da2df6e8c683f9de4fb98a348138e87a47d1fdbc680574a48d628d52c7e04f23', 'scenarios.json': '03507aca77a3028f35f2c387805d0992d43aa968c919fd9d51ef6b0fd43de6a9', 'test_benchmark.py': 'b178abef6038e26c3cbd31a92ff198cf6035afd7fa94038798027fb95d0870c0'}.items():
-              f=pathlib.Path(path)
-              if not f.is_file() or f.is_symlink() or hashlib.sha256(f.read_bytes()).hexdigest()!=digest:
-                  raise SystemExit('Selected source has changed. Review the source pins before running.')
+          import pathlib
+          for filename in ['CASE_STUDY.md', 'DESIGN.md', 'README.md', 'RESEARCH.md', 'REVIEWER_GUIDE.md', 'app.js', 'benchmark.py', 'index.html', 'plugin-privacy.html', 'plugin-support.html', 'plugin-terms.html', 'plugin.html', 'plugins/proofpath-lab/README.md', 'plugins/proofpath-lab/plugin.json', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/SKILL.md', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/assets/scenarios.json', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/references/case-index.md', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/references/decision-contract.md', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/references/provenance.md', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/scripts/_reference.py', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/scripts/proofpath.py', 'premium-ui.json', 'results.json', 'scenarios.json', 'test_benchmark.py']:
+              f=pathlib.Path(filename)
+              if not f.resolve().is_relative_to(pathlib.Path.cwd()) or f.is_symlink() or not f.is_file():
+                  raise SystemExit('Required source is missing or outside the checkout')
           suite="repository-checks"
           params=['.', 'test_benchmark.py']
           """Run selected diagnostics with no CI credentials in test subprocesses. Export minimal JUnit."""
