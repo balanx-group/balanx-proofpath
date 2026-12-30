@@ -222,7 +222,8 @@ if (typeof document !== 'undefined') {
     byId('case-title').textContent = scenario.title;
     byId('case-goal').textContent = scenario.goal;
     byId('case-constraint').textContent = scenario.constraint;
-    document.title = `${scenario.id} · ${scenario.title} — ProofPath`;
+    const labTitle = document.querySelector('meta[property="og:title"]').content;
+    document.title = scenario === state.library.scenarios[0] ? labTitle : `${scenario.title} | ${labTitle}`;
     const url = new URL(window.location.href); url.searchParams.set('case', id);
     if (historyMode === 'push' && url.href !== window.location.href) window.history.pushState({}, '', url);
     else if (historyMode === 'replace') window.history.replaceState({}, '', url);
@@ -361,7 +362,7 @@ if (typeof document !== 'undefined') {
     if (!state.libraryReady) { announce('Load a validated fixture library before exporting this session.'); return; }
     const report = {
       schema_version: 'proofpath-browser-session-1',
-      title: 'ProofPath synthetic practice session',
+      title: 'BalanX Bio synthetic workflow exercise',
       exported_at: new Date().toISOString(),
       fixture_schema_version: state.library.schema_version,
       dataset_sha256: state.datasetHash,

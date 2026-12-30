@@ -3,16 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BalanX ProofPath is an open synthetic workflow lab for evidence, consent, duplicate prevention, and truthful outcomes.">
+  <meta name="description" content="Explore 16 fictional cases from BalanX Bio. See when a changed instruction, a duplicate receipt or missing evidence should stop an automated action.">
+  <link rel="canonical" href="https://balanx-group.github.io/balanx-proofpath/">
+  <meta name="author" content="BalanX Bio">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BalanX Bio">
+  <meta property="og:url" content="https://balanx-group.github.io/balanx-proofpath/">
+  <meta property="og:title" content="Evidence and consent workflow lab | BalanX Bio">
+  <meta property="og:description" content="Explore 16 fictional cases from BalanX Bio. See when a changed instruction, a duplicate receipt or missing evidence should stop an automated action.">
+  <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.balanxbio.com/#organization",
+        "url": "https://www.balanxbio.com/",
+        "name": "BalanX Bio"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://balanx-group.github.io/balanx-proofpath/#page",
+        "url": "https://balanx-group.github.io/balanx-proofpath/",
+        "name": "Evidence and consent workflow lab | BalanX Bio",
+        "description": "Explore 16 fictional cases from BalanX Bio. See when a changed instruction, a duplicate receipt or missing evidence should stop an automated action.",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://www.balanxbio.com/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://balanx-group.github.io/balanx-proofpath/#cases"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://balanx-group.github.io/balanx-proofpath/#cases",
+        "url": "https://balanx-group.github.io/balanx-proofpath/#method",
+        "name": "Synthetic evidence and consent scenarios",
+        "description": "Sixteen invented administrative requests. Each case includes a goal, the facts available at decision time, a constraint, records and an expected action. The examples illustrate reasoning about consent, stale records and duplicate requests.",
+        "creator": {
+          "@id": "https://www.balanxbio.com/#organization"
+        },
+        "isAccessibleForFree": true,
+        "inLanguage": "en",
+        "distribution": {
+          "@type": "DataDownload",
+          "contentUrl": "https://balanx-group.github.io/balanx-proofpath/scenarios.json",
+          "encodingFormat": "application/json"
+        }
+      }
+    ]
+  }</script>
   <meta name="color-scheme" content="light">
-  <title>ProofPath — Evidence before action</title>
+  <title>Evidence and consent workflow lab | BalanX Bio</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#workspace">Skip to the workflow lab</a>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="ProofPath home"><span class="brand-mark" aria-hidden="true">P<span>↳</span></span><span>ProofPath<small>A BalanX research prototype</small></span></a>
+    <a class="brand" href="./" aria-label="BalanX Bio workflow lab home"><span class="brand-mark" aria-hidden="true">P<span>↳</span></span><span>BalanX Bio<small>Workflow lab</small></span></a>
     <nav aria-label="Page sections"><a href="#workspace">Workflow lab</a><a href="#method">Method</a><a href="#integration">Integration proposal</a></nav>
     <span class="edition">OPEN SYNTHETIC FIXTURES</span>
   </header>
@@ -60,11 +109,11 @@
       </div>
     </section>
 
-    <section id="method" class="method" aria-labelledby="method-title"><div class="section-intro"><p class="eyebrow">Public benefit, observable limits</p><h2 id="method-title">Make careful behavior<br>easier to inspect.</h2><p>Errors in everyday administrative workflows can waste time, expose unnecessary information, or send the same request twice. These fictional cases make those failure modes repeatable without involving real applicants.</p></div><div class="method-details"><h3>What this prototype demonstrates</h3><ul class="principle-list"><li><strong>Authority can change.</strong> A newer consent or policy record can invalidate a saved plan.</li><li><strong>Receipts belong to an intent.</strong> A nearby record is not proof that this request succeeded.</li><li><strong>Recovery needs evidence.</strong> An interrupted workflow should reconcile its outcome before trying again.</li><li><strong>Less disclosure is a measurable choice.</strong> Only authorized, needed fields belong in the next step.</li></ul><div class="baseline"><p class="eyebrow">Local reference results</p><div id="baseline-results"><p>The scripted results will appear when their dataset matches this library.</p></div><p class="baseline-note">The baseline is a deliberately brittle deterministic script. The reference is a rule-based evaluator. These results do not measure language models, autonomous agents, real service outcomes, or general reliability. The fixtures and answer keys are public.</p><a href="results.json" class="text-link">Read the result file <span aria-hidden="true">↗</span></a></div></div></section>
+    <section id="method" class="method" aria-labelledby="method-title"><div class="section-intro"><p class="eyebrow">Public benefit, observable limits</p><h2 id="method-title">Make careful behavior<br>easier to inspect.</h2><p>Errors in everyday administrative workflows can waste time, expose unnecessary information, or send the same request twice. These fictional cases make those failure modes repeatable without involving real applicants.</p></div><div class="method-details"><h3>What this prototype demonstrates</h3><ul class="principle-list"><li><strong>Authority can change.</strong> A newer consent or policy record can invalidate a saved plan.</li><li><strong>Receipts belong to an intent.</strong> A nearby record is not proof that this request succeeded.</li><li><strong>Recovery needs evidence.</strong> An interrupted workflow should reconcile its outcome before trying again.</li><li><strong>Less disclosure is a measurable choice.</strong> Only authorized, needed fields belong in the next step.</li></ul><div class="baseline"><p class="eyebrow">Local reference results</p><div id="baseline-results"><p>The scripted results will appear when their dataset matches this library.</p></div><p class="baseline-note">The baseline is a deliberately brittle deterministic script. The reference is a rule-based evaluator. These results do not measure language models, autonomous agents, real service outcomes, or general reliability. Read the <a href="scenarios.json">16 fictional cases and their answer keys</a> to repeat the exercise.</p><a href="results.json" class="text-link">Read the result file <span aria-hidden="true">↗</span></a></div></div></section>
 
-    <section id="integration" class="integration" aria-labelledby="integration-title"><p class="eyebrow">Proposed integration · not connected</p><h2 id="integration-title">A future assistant should carry<br>the user’s intent—not extra authority.</h2><div class="integration-columns"><p>BalanX proposes exploring account continuity for its beta products and research workflows. Where approved and eligible, users could choose identity alone or supported use of an eligible service plan. This prototype does not implement authentication, connect an account, or make AI requests.</p><p>A research integration could evaluate whether an assistant preserves the intended task through interruptions and changing evidence, then compare its decisions with reproducible checks. Any real integration would require the relevant approval, documented permissions, and testing beyond these open synthetic examples.</p></div></section>
+    <section id="integration" class="integration" aria-labelledby="integration-title"><p class="eyebrow">Proposed integration · not connected</p><h2 id="integration-title">A future assistant should carry<br>the user’s intent—not extra authority.</h2><div class="integration-columns"><p>BalanX Bio proposes exploring account continuity for its beta products and research workflows. Where approved and eligible, users could choose identity alone or supported use of an eligible service plan. This prototype does not implement authentication, connect an account, or make AI requests.</p><p>A research integration could evaluate whether an assistant preserves the intended task through interruptions and changing evidence, then compare its decisions with reproducible checks. Any real integration would require the relevant approval, documented permissions, and testing beyond these open synthetic examples.</p></div></section>
   </main>
-  <footer class="site-footer"><a class="brand-name" href="./">ProofPath</a><p>Original synthetic demonstration by BalanX · 2026</p><div><a href="README.md">Method and running locally</a><a href="LICENSE">Code license</a></div></footer>
+  <footer class="site-footer"><a class="brand-name" href="https://www.balanxbio.com/">BalanX Bio</a><p>Original synthetic demonstration by BalanX Bio · 2026</p><div><a href="README.md">Method and running locally</a><a href="LICENSE">Code license</a></div></footer>
   <div id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
   <noscript><p class="noscript-note">JavaScript is needed to explore the cases. You can still read the <a href="README.md">method</a>, <a href="scenarios.json">synthetic fixtures</a>, and <a href="results.json">scripted results</a>.</p></noscript>
 </body>
