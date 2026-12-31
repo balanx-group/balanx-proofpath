@@ -4,6 +4,10 @@ ProofPath is an original, open synthetic demonstration of evidence-preserving ad
 
 The browser exercise and deterministic Python reference cover changed consent, stale evidence, duplicate prevention, interrupted workflows, mismatched intent, unnecessary disclosure, and truthful completion claims. All cases, people, requests, field names and outcomes are fictional. No real application or service request is sent.
 
+## Check your own task
+
+[Start a task check](https://balanx-group.github.io/balanx-proofpath/check/) for a custom request or a worked example. A previous attempt, an uncertain receipt and a new request lead to different next steps. Use non-sensitive references. The browser can compare a local file with a trusted SHA-256 digest, prepare a handoff note, and reopen a saved JSON record. Records are plaintext. Opening one clears approval checks. A checksum establishes consistency only. ProofPath cannot send a task, authenticate a reviewer or verify an external receipt on your behalf.
+
 ## Run the browser exercise
 
 Python 3 is the only requirement for serving these files locally:
@@ -92,3 +96,7 @@ The ZIP passed 25 package/CLI checks, followed by 13 focused final metadata and 
 ## Partner evaluation
 
 [Run the partner checks](PARTNER_INTEGRATIONS.md) for deterministic exports, a Databricks-compatible Spark evaluation and an isolated Neo4j graph readback. All use the same 16 public fictional scenarios.
+
+## Browser verification
+
+Serve this directory on localhost with the instructions above. With @playwright/test and its Chromium runtime available, run `node tests/browser.cjs http://127.0.0.1:8080/`. The test drives all 16 fixtures, the five task examples, export, resume, input safety, local file comparison and responsive layouts. The same test accepts the canonical live lab URL.

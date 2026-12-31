@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><title>ProofPath | Task check</title>
+<link rel="stylesheet" href="check.css"><script src="check.js" type="module"></script>
+<script type="module" src="evidence.js"></script>
+</head>
+<body>
+<header><a href="../">P↳ &nbsp; ProofPath</a><span>Task check</span><a href="../#workspace">Practice lab ↗</a></header>
+<main>
+<h1>What’s left to prove?</h1>
+<p class="lead">Describe one action and the proof you expect back. Check for a previous attempt before you repeat it.</p>
+<p class="private">Stays in this tab. Use short, non-sensitive labels. No uploads, external actions or automatic saves.</p>
+<div class="grid">
+<section>
+<div class="row"><label for="template">Start with a task</label><select id="template">
+<option value="">Custom task</option><option value="send">Send a document</option><option value="book">Book an appointment</option><option value="ship">Release software</option><option value="order">Place an order</option><option value="handoff">Hand off a shift</option></select></div>
+<form autocomplete="off" id="task">
+<label>What needs to happen?<input id="action" maxlength="160" placeholder="Send the revised quote to the buyer" required></label>
+<label>What would prove it worked?<input id="goal" maxlength="160" placeholder="Acknowledgment naming the quote version" required></label>
+<label>Task reference <small>Use the same ID on every retry</small><input id="ref" maxlength="80" placeholder="QUOTE-17" required></label>
+<div id="criteria"></div>
+<label>Has anyone already tried this?
+<select id="attempt"><option value="unknown">I need to check</option><option value="new">Checked, no previous attempt</option><option value="pending">Attempted, waiting for confirmation</option><option value="done">I have a matching receipt</option></select></label>
+<label id="receiptLabel" hidden>Receipt reference<input id="receipt" maxlength="145" placeholder="Reference from the receiving system"></label>
+<div class="controls"><button id="review">Review task</button><button type="button" class="plain" id="clear">Start over</button></div>
+</form>
+<details id="compare"><summary>Compare a file with its original</summary>
+<p>Choose a copy and paste the SHA-256 from the original source. Only the bytes are compared. This result stays separate from your task record.</p>
+<label>Local file, up to 32 MiB<input type="file" id="proof-file"></label>
+<label>Expected SHA-256<input type="text" id="expected" maxlength="68" autocomplete="off" spellcheck="false"></label>
+<code id="digest"></code><p role="status" id="comparison">Choose a file to calculate its SHA-256.</p></details>
+</section>
+<aside>
+<div class="panel"><div class="kicker">Next step</div>
+<div role="status" aria-live="polite"><h2 id="status">Describe the task</h2><p id="why">Choose an example or write your own. You can leave any uncertain check open.</p></div>
+<ul id="gaps"></ul>
+<div id="notes" hidden><h3>Handoff note</h3><pre id="note"></pre><button id="copy" class="plain">Copy note</button> <button id="save">Save record</button></div>
+</div>
+<div class="resume"><h3>Resume a saved task</h3>
+<p>Open a ProofPath JSON file to check its contents and continue. A checksum detects changes. It cannot prove who signed off or whether an action happened.</p>
+<label class="file">Open record<input type="file" id="open" accept=".json,application/json"></label><p id="message" role="status"></p></div>
+</aside>
+</div>
+<details><summary>How does this check work?</summary>
+<p>ProofPath applies fixed rules to what you enter. A matching receipt takes precedence over another attempt. Missing permission blocks new work. An uncertain prior attempt needs reconciliation before any retry. A changed request invalidates the old checks. Saved checks must be reconfirmed when reopened. Keep the file private. It contains your entries in plain text.</p>
+</details>
+</main></body></html>

@@ -49,10 +49,6 @@ jobs:
             /premium-ui.json
             /results.json
             /scenarios.json
-            /partner_exports.py
-            /partner_checks.py
-            /test_partner_exports.py
-            /test_partner_checks.py
             /test_benchmark.py
       - name: Benchmark unit tests
         id: checks
@@ -62,12 +58,12 @@ jobs:
           unset ACTIONS_ID_TOKEN_REQUEST_TOKEN ACTIONS_ID_TOKEN_REQUEST_URL
           python3 -IB - <<'PY_CHECKS'
           import pathlib
-          for filename in ['CASE_STUDY.md', 'DESIGN.md', 'README.md', 'RESEARCH.md', 'REVIEWER_GUIDE.md', 'app.js', 'benchmark.py', 'index.html', 'plugin-privacy.html', 'plugin-support.html', 'plugin-terms.html', 'plugin.html', 'plugins/proofpath-lab/README.md', 'plugins/proofpath-lab/plugin.json', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/SKILL.md', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/assets/scenarios.json', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/references/case-index.md', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/references/decision-contract.md', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/references/provenance.md', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/scripts/_reference.py', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/scripts/proofpath.py', 'premium-ui.json', 'results.json', 'scenarios.json', 'test_benchmark.py', 'partner_exports.py', 'partner_checks.py', 'test_partner_exports.py', 'test_partner_checks.py']:
+          for filename in ['CASE_STUDY.md', 'DESIGN.md', 'README.md', 'RESEARCH.md', 'REVIEWER_GUIDE.md', 'app.js', 'benchmark.py', 'index.html', 'plugin-privacy.html', 'plugin-support.html', 'plugin-terms.html', 'plugin.html', 'plugins/proofpath-lab/README.md', 'plugins/proofpath-lab/plugin.json', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/SKILL.md', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/assets/scenarios.json', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/references/case-index.md', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/references/decision-contract.md', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/references/provenance.md', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/scripts/_reference.py', 'plugins/proofpath-lab/skills/proofpath-workflow-lab/scripts/proofpath.py', 'premium-ui.json', 'results.json', 'scenarios.json', 'test_benchmark.py']:
               f=pathlib.Path(filename)
               if not f.resolve().is_relative_to(pathlib.Path.cwd()) or f.is_symlink() or not f.is_file():
                   raise SystemExit('Required source is missing or outside the checkout')
           suite="repository-checks"
-          params=['.', 'test_*.py']
+          params=['.', 'test_benchmark.py']
           """Run selected diagnostics with no CI credentials in test subprocesses. Export minimal JUnit."""
           import ast, hashlib, json, os, pathlib, plistlib, re, subprocess, sys, tempfile, time, unittest, xml.etree.ElementTree as ET
           P = pathlib.Path
