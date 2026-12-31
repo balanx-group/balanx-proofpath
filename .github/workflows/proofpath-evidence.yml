@@ -1,0 +1,90 @@
+name: Refresh ProofPath public evidence
+on:
+  release:
+    types: [published, unpublished, edited, deleted, released, prereleased]
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/proofpath-evidence.yml'
+      - 'automation/**'
+      - 'scenarios.json'
+      - 'benchmark.py'
+      - 'partner_checks.py'
+      - 'partner_exports.py'
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: proofpath-public-evidence
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'balanx-group/balanx-proofpath' && (github.event_name == 'release' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    outputs:
+      report: ${{ steps.result.outputs.report }}
+      expected: ${{ steps.previous.outputs.expected }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /automation/
+            /scenarios.json
+            /benchmark.py
+            /partner_checks.py
+            /partner_exports.py
+      - name: Verify the original isolated inputs and guards
+        run: python3 -I -B automation/test_evidence.py
+      - name: Observe the public release list and latest tag
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api 'repos/balanx-group/balanx-proofpath/contents/proofpath.json?ref=codex/proofpath-evidence' > last.json
+          jq -er .content last.json | base64 --decode > previous.json
+          echo "expected=$(jq -er .sha last.json)" >> "$GITHUB_OUTPUT"
+          export SOURCE_COMMIT=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)
+          python3 -I -B "$GITHUB_WORKSPACE/automation/observe.py" stage
+          if ! jq -e '.graph' observation.json >/dev/null; then echo 'run_graph=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Run the fixed public join in an isolated read-only database
+        if: steps.previous.outputs.run_graph == 'yes'
+        run: |
+          set -euo pipefail
+          docker pull neo4j@sha256:1d8d184679210c332c1ce719bc6b4d17dbed03ee80c419d0c10296fe6ecf3fd5
+          timeout --kill-after=15 210 bash automation/run-graph.sh > "$RUNNER_TEMP/graph-result.json"
+      - name: Validate every row and package the public evidence
+        id: result
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python3 -I -B "$GITHUB_WORKSPACE/automation/observe.py" finish > result.json
+          echo "report=$(base64 -w0 result.json)" >> "$GITHUB_OUTPUT"
+          jq '{observed_at, graph_at:.graph.observed_at, latest:.index.latest, cases:(.graph.rows|length), writes:.graph.writes}' result.json
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      contents: write
+    steps:
+      - name: Update only the public evidence file at its expected revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ needs.verify.outputs.report }}
+          EXPECTED: ${{ needs.verify.outputs.expected }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED" =~ ^[0-9a-f]{40}$ && -n "$REPORT" ]]
+          printf '%s' "$REPORT" | base64 --decode | jq -e '
+            .schema=="proofpath-event-1" and .index.repository=="balanx-group/balanx-proofpath" and
+            .graph.writes==0 and (.graph.rows|length)==16 and (.run_id|tostring)==env.GITHUB_RUN_ID' >/dev/null
+          jq -n '{branch:"codex/proofpath-evidence",message:"Refresh public ProofPath observations",sha:env.EXPECTED,content:env.REPORT}' |
+            gh api --method PUT repos/balanx-group/balanx-proofpath/contents/proofpath.json --input - --jq '.content.sha'
