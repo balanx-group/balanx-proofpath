@@ -19,8 +19,8 @@ function forget(){
   file.value=expected.value='';
   compare();
 }
-document.getElementById('clear').addEventListener('click',forget);
-document.getElementById('open').addEventListener('change',forget);
+document.getElementById('clear')?.addEventListener('click',forget);
+document.getElementById('open')?.addEventListener('change',forget);
 window.addEventListener('pageshow',e=>{if(e.persisted)forget();});
 file.onchange=async()=>{
   const source=file.files[0],revision=++epoch;
@@ -37,3 +37,4 @@ file.onchange=async()=>{
     if(revision===epoch)verdict.textContent='Cannot calculate a fingerprint. Use HTTPS or localhost and select the file again.';
   }
 };
+export {compare, forget};

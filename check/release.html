@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ProofPath | Public release check</title><link rel="stylesheet" href="check.css">
+<script src="release.js" type="module"></script>
+</head>
+<body>
+<header><a href="../">P↳ &nbsp; ProofPath</a><span>Release check</span><a href="./">Task check ↗</a></header>
+<main>
+<h1>Which version shipped?</h1>
+<p class="lead">Find a published release and check a downloaded file against its public fingerprint.</p>
+<p class="private">Checking sends the public repository and optional tag to GitHub from this browser. No account, cookies or uploads. Use public names only.</p>
+<div class="grid">
+<section>
+<form id="lookup" autocomplete="off">
+<label>Public repository<input id="repo" required maxlength="140" spellcheck="false" value="balanx-group/balanx-proofpath"></label>
+<label>Release tag <small>Leave blank for the latest release</small><input id="tag" maxlength="128" spellcheck="false" placeholder="v0.1.1"></label>
+<button id="run">Check public release</button>
+</form>
+<details id="compare" hidden><summary>Compare a release asset</summary>
+<label>Reference from GitHub<select id="asset"></select></label>
+<label>Published SHA-256<input id="expected" readonly></label>
+<label>Downloaded file, up to 32 MiB<input type="file" id="proof-file"></label>
+<code id="digest"></code><p role="status" id="comparison">Choose a file to calculate its SHA-256.</p>
+</details>
+</section>
+<aside><div class="panel"><div class="kicker">GitHub evidence</div>
+<div role="status"><h2 id="outcome">Waiting for a check</h2><p id="reason">Check the example or enter a public owner and repository name.</p></div>
+<div id="proof" hidden><pre id="record"></pre><a id="view" target="_blank" rel="noopener noreferrer">Open release on GitHub ↗</a><p><button class="plain" id="export">Save observation</button></p></div>
+</div>
+<p class="private">A tag and a matching file establish publication and byte integrity. They cannot establish authorship, safety, or a successful deployment.</p>
+</aside>
+</div>
+</main></body></html>

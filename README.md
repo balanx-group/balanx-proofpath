@@ -100,3 +100,7 @@ The ZIP passed 25 package/CLI checks, followed by 13 focused final metadata and 
 ## Browser verification
 
 Serve this directory on localhost with the instructions above. With @playwright/test and its Chromium runtime available, run `node tests/browser.cjs http://127.0.0.1:8080/`. The test drives all 16 fixtures, the five task examples, export, resume, input safety, local file comparison and responsive layouts. The same test accepts the canonical live lab URL.
+
+## Public release evidence
+
+[Verify a public GitHub release](https://balanx-group.github.io/balanx-proofpath/check/release.html). Enter a public owner/repository and optionally a tag. Only this separate page, on explicit action, requests public metadata from api.github.com. It sends no credentials and requires a matching visible public identity, a published release and a valid timestamp. Assets with published SHA-256 digests can be compared to a local copy. The downloaded observation records GitHub metadata separately from the local comparison. Run `node tests/release.cjs http://127.0.0.1:8080/` with @playwright/test and Chromium to exercise the public tag and the local archive.
