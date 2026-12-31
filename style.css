@@ -245,3 +245,5 @@ legend { font-size: .73rem; font-weight: 600; padding: 0; margin-bottom: .5rem; 
   .decision-receipt { box-shadow: none; }
   .record:has(.record-cite:checked) { border-left: 4px solid Highlight; }
 }
+.lab-actions {display:flex;align-items:center;gap:.75rem 1.2rem;flex-wrap:wrap}
+.lab-actions .button {text-decoration:none;gap:.75rem}
