@@ -46,3 +46,9 @@ summary{cursor:pointer}a{color:inherit}
 #compare input[type=file] {max-width:100%;overflow:hidden}
 #digest {display:block;overflow-wrap:anywhere;user-select:all;font-size:.88rem}
 #comparison {font-weight:600;font-size:.92rem}
+#record {white-space:pre-wrap;overflow-wrap:anywhere;font:.91rem/1.55 var(--font-mono,monospace)}
+#proof a {color:white;text-decoration:underline}
+#run {margin-bottom:.8rem}
+#compare[hidden],#proof[hidden]{display:none}
+#compare>summary {cursor:pointer}
+#compare select{white-space:normal;width:100%}
