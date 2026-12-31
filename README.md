@@ -88,3 +88,7 @@ The ZIP passed 25 package/CLI checks, followed by 13 focused final metadata and 
 ## Reviewer evidence index
 
 [Inspect BalanX ProofPath evidence](REVIEWER_GUIDE.md): implemented dataflow, traceable cases, reproducibility steps and measured limits. Version 0.1.1 changes package branding copy only, preserves the reviewed runtime and fixtures, and passed 20 focused metadata, inventory and branding checks. Historical version 0.1.0 is retained as the exact evidence referenced by earlier submissions.
+
+## Partner evaluation
+
+[Run the partner checks](PARTNER_INTEGRATIONS.md) for deterministic exports, a Databricks-compatible Spark evaluation and an isolated Neo4j graph readback. All use the same 16 public fictional scenarios.
